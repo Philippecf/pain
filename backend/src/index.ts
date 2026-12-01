@@ -7,6 +7,7 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(json());
 
 const db = new Pool({
   host: process.env.PG_HOST,
@@ -36,6 +37,15 @@ app.delete("/pains/:id", async (req, res) => {
     Number(req.params.id),
   ]);
   res.json(rows[0]);
+});
+
+app.post("/pains/recette", async (req, res) => {
+  const { rows } = await db.query(
+    `INSERT INTO pains (name,ingredients) VALUES ($1, $2)`,
+    [req.body.name, req.body.ingredients],
+  );
+
+  res.json(rows);
 });
 
 app.listen(PORT, () => {
