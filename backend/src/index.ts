@@ -2,6 +2,7 @@ import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
+import { json } from "express";
 
 config();
 const PORT = process.env.API_PORT;
@@ -39,7 +40,7 @@ app.delete("/pains/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
-app.post("/pains/recette", async (req, res) => {
+app.post("/pains", async (req, res) => {
   const { rows } = await db.query(
     `INSERT INTO pains (name,ingredients) VALUES ($1, $2)`,
     [req.body.name, req.body.ingredients],

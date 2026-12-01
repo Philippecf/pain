@@ -6,7 +6,7 @@ export default function CreateLogPage() {
     const formData = new FormData(evt.target);
     const data = Object.fromEntries(formData);
 
-    fetch("http://localhost:4532/pains", {
+    fetch("http://localhost:4532/pains/recette", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
