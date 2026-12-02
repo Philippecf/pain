@@ -6,7 +6,7 @@ export default function CreateLogPage() {
     const formData = new FormData(evt.target);
     const data = Object.fromEntries(formData);
 
-    fetch("http://localhost:4532/pains/recette", {
+    fetch("http://localhost:4512/pains", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -15,15 +15,19 @@ export default function CreateLogPage() {
 
   return (
     <>
-      <h1>Créer une nouvelle recette</h1>
+      <h2>Créer une nouvelle recette</h2>
       <form onSubmit={hSubmit}>
         <label>
           Titre
-          <input type="text" name="title" />
+          <input type="text" name="name" />
         </label>
         <label>
           Ingredient
-          <textarea name="content"></textarea>
+          <textarea name="ingredients"></textarea>
+        </label>
+        <label>
+          img_url
+          <input type="text" name="img_url" />
         </label>
         <button type="submit">Enregistrer</button>
       </form>

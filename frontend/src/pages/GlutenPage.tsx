@@ -1,7 +1,7 @@
 import "../styles/GlutenPage.css";
 import type { Pain } from "../types/pain";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, Link } from "react-router";
 
 export default function HomePage() {
   const { id } = useParams();
@@ -36,8 +36,10 @@ export default function HomePage() {
       <article>
         <h3>
           {pain.name}(n°{id})<button onClick={DeletePain}>X</button>
+          <Link to={`/editPain/${id}`}>📝</Link>
         </h3>
         <p>{pain.ingredients}</p>
+        <img src={pain.img_url} />
       </article>
     </>
   );
