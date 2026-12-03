@@ -18,17 +18,19 @@ export default function HomePage() {
   return (
     <>
       <h2>Les Pains</h2>
-      {pains.map((pain) => {
+      <div className="liste-pains">
+        {pains.map((pain) => {
         return (
-          <section className="bloc-pains">
+          <div className="bloc-pains">
             <p key={pain.id} className="nom-pain">
               <Link to={`/${pain.id}`}>{pain.name}</Link>
             </p>
             <p className="ingredients">{pain.ingredients}</p>
             <img src={pain.img_url} />
-          </section>
+          </div>
         );
       })}
+      </div>
     </>
   );
 }
