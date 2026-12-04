@@ -4,12 +4,13 @@ import HomePage from "./pages/HomePage.tsx";
 import GlutenPage from "./pages/GlutenPage.tsx";
 import RecettePage from "./pages/RecettePage";
 import EditPainPage from "./pages/EditPainPage.tsx";
+import Footer from "./components/Footer.tsx";
 
 function App() {
   return (
     <>
       <Header />
-      <nav>
+      <nav className="url-back">
         <ul>
           <li>
             <Link to="/">Back to la maison !</Link>
@@ -25,6 +26,7 @@ function App() {
         <Route path="/editPain/:id" element={<EditPainPage />} />
         <Route path="/recette" element={<RecettePage />} />
       </Routes>
+      <Footer />
     </>
   );
 }
