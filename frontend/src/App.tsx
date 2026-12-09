@@ -1,34 +1,32 @@
-import { useEffect, useState } from "react";
+import Header from "./components/Header.tsx";
+import { Link, Route, Routes } from "react-router";
+import HomePage from "./pages/HomePage.tsx";
+import GlutenPage from "./pages/GlutenPage.tsx";
+import RecettePage from "./pages/RecettePage";
+import EditPainPage from "./pages/EditPainPage.tsx";
+import Footer from "./components/Footer.tsx";
 
-type Pain = {
-  id: number;
-  name: string;
-  ingredients: string;
-  img_url: string;
-};
 function App() {
-  const [pains, setPain] = useState<Pain[]>([]);
-  useEffect(() => {
-    async function fetchdata() {
-      const rawdata = await fetch("http://localhost:4512/pains");
-      const cleanData = await rawdata.json();
-      setPain(cleanData);
-    }
-    fetchdata();
-  });
-
   return (
     <>
-      <h1>Les Pains</h1>
-      {pains.map((pain) => {
-        return (
-          <section>
-            <p>{pain.name} </p>
-            <p>{pain.ingredients}</p>
-            <img src={pain.img_url} />
-          </section>
-        );
-      })}
+      <Header />
+      <nav className="url-back">
+        <ul>
+          <li>
+            <Link to="/">Back to la maison !</Link>
+          </li>
+          <li>
+            <Link to="/glutenPage">Créer une recette</Link>
+          </li>
+        </ul>
+      </nav>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/:id" element={<GlutenPage />} />
+        <Route path="/editPain/:id" element={<EditPainPage />} />
+        <Route path="/recette" element={<RecettePage />} />
+      </Routes>
+      <Footer />
     </>
   );
 }

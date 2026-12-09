@@ -1,0 +1,24 @@
+footer {
+    background-color: #00b3d6;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  .logo-pain {
+    width: 10rem;
+    height: auto;
+  }
+  
+  .url-reseaux {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 1rem;
+  }
+  
+  .url-reseaux img {
+    width: 3rem;
+    height: 3rem;
+
+  }
