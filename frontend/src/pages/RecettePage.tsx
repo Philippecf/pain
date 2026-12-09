@@ -1,6 +1,6 @@
 import type { SubmitEvent } from "react";
 
-export default function CreateLogPage() {
+export default function CreateRecette() {
   const hSubmit = (evt: SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
     const formData = new FormData(evt.target);
