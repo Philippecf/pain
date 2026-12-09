@@ -3,7 +3,7 @@ import type { Pain } from "../types/pain";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
 
-export default function HomePage() {
+export default function GlutenPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [pain, setPain] = useState<Pain | null>(null);
@@ -27,7 +27,7 @@ export default function HomePage() {
   };
 
   if (pain === null) {
-    return <p>Waiting for Log n°{id}...</p>;
+    return <p>Waiting for Pain n°{id}...</p>;
   }
 
   return (
