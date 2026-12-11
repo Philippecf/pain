@@ -25,7 +25,7 @@ export default function EditPainPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    navigate(`/${id}`);
+    navigate("/");
   };
   if (pain === null) {
     return <p>Waiting for Pain n°{id}...</p>;
@@ -34,7 +34,7 @@ export default function EditPainPage() {
   return (
     <article>
       <h1>
-        Edition du Pain n°{id}: {pain.name}
+        Edit du Pain n°{id}: {pain.name}
       </h1>
       <form onSubmit={Changement}>
         <label>
@@ -52,7 +52,7 @@ export default function EditPainPage() {
           Img_url
           <input type="text" name="img_url" defaultValue={pain.img_url} />
         </label>
-        <button type="submit">Enregistrer</button>
+        <button type="submit">Modifier</button>
       </form>
     </article>
   );

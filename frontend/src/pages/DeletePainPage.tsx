@@ -1,9 +1,9 @@
-import "../styles/GlutenPage.css";
+import "../styles/DeletePage.css";
 import type { Pain } from "../types/pain";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
 
-export default function GlutenPage() {
+export default function DeletePainPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [pain, setPain] = useState<Pain | null>(null);
@@ -27,7 +27,7 @@ export default function GlutenPage() {
   };
 
   if (pain === null) {
-    return <p>Waiting for Pain n°{id}...</p>;
+    return <p>En attente de du Pain n°{id}...</p>;
   }
 
   return (
@@ -36,7 +36,7 @@ export default function GlutenPage() {
       <article>
         <h3>
           {pain.name}(n°{id})<button onClick={DeletePain}>X</button>
-          <Link to={`/editPain/${id}`}>📝</Link>
+          <Link to={`/edit-pain/${id}`}>📝</Link>
         </h3>
         <p>{pain.ingredients}</p>
         <img src={pain.img_url} />

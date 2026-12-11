@@ -1,10 +1,10 @@
 import Header from "./components/Header.tsx";
 import { Link, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage.tsx";
-import GlutenPage from "./pages/GlutenPage.tsx";
-import RecettePage from "./pages/RecettePage";
+import CreatePainPage from "./pages/CreatePainPage.tsx";
 import EditPainPage from "./pages/EditPainPage.tsx";
 import Footer from "./components/Footer.tsx";
+import DeletePainPage from "./pages/DeletePainPage.tsx";
 
 function App() {
   return (
@@ -13,18 +13,21 @@ function App() {
       <nav className="url-back">
         <ul>
           <li>
-            <Link to="/">Back to la maison !</Link>
+            <Link to="/">Retour à la page d'accueil !</Link>
           </li>
           <li>
-            <Link to="/glutenPage">Créer une recette</Link>
+            <Link to="/1">Modifier une recette de pain</Link>
+          </li>
+          <li>
+            <Link to="/create-pains">Créer une recette de pain</Link>
           </li>
         </ul>
       </nav>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/:id" element={<GlutenPage />} />
-        <Route path="/editPain/:id" element={<EditPainPage />} />
-        <Route path="/recette" element={<RecettePage />} />
+        <Route path="/:id" element={<DeletePainPage />} />
+        <Route path="/edit-pain/:id" element={<EditPainPage />} />
+        <Route path="/create-pains" element={<CreatePainPage />} />
       </Routes>
       <Footer />
     </>

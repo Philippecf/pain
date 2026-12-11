@@ -1,6 +1,6 @@
 import type { SubmitEvent } from "react";
 
-export default function CreateRecette() {
+export default function CreatePain() {
   const hSubmit = (evt: SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
     const formData = new FormData(evt.target);
@@ -15,14 +15,14 @@ export default function CreateRecette() {
 
   return (
     <>
-      <h2>Créer une nouvelle recette</h2>
+      <h2>Créer un nouveau pain</h2>
       <form onSubmit={hSubmit}>
         <label>
-          Titre
+          Nom
           <input type="text" name="name" />
         </label>
         <label>
-          Ingredient
+          Ingredients
           <textarea name="ingredients"></textarea>
         </label>
         <label>
